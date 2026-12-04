@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>会议室 - 会议室预定系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/home}">会议室预定系统</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/home}">首页</a>
+            <a class="nav-link active" th:href="@{/rooms}">会议室</a>
+            <a class="nav-link" th:href="@{/booking/my}">我的预定</a>
+            <a class="nav-link" th:href="@{/booking/notices}">消息中心</a>
+            <a class="nav-link" th:href="@{/booking/schedule}">日历视图</a>
+            <a class="nav-link" th:if="${isAdmin}" th:href="@{/admin/rooms}">管理后台</a>
+            <span class="nav-link text-light">欢迎，<span th:text="${currentUser.realName} ?: ${currentUser.username}"></span></span>
+            <a class="nav-link" th:href="@{/logout}">退出</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h4 class="mb-3">会议室列表</h4>
+
+    <div class="alert alert-warning" th:if="${param.error}" th:text="${param.error[0]}"></div>
+
+    <!-- 筛选表单 -->
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/rooms}" method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">关键字（名称/位置/设备）</label>
+                    <input type="text" name="keyword" class="form-control" th:value="${query.keyword}" placeholder="搜索关键字">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">最少容纳人数</label>
+                    <input type="number" name="minCapacity" class="form-control" th:value="${query.minCapacity}" placeholder="如 10">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">位置</label>
+                    <input type="text" name="location" class="form-control" th:value="${query.location}" placeholder="如 A座">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">筛选</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 会议室卡片列表 -->
+    <div class="row">
+        <div class="col-md-4" th:each="room : ${page.records}">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${room.roomName}">会议室名称</h5>
+                    <p class="card-text mb-1"><strong>容纳：</strong><span th:text="${room.capacity}"></span> 人</p>
+                    <p class="card-text mb-1"><strong>位置：</strong><span th:text="${room.location}"></span></p>
+                    <p class="card-text mb-1"><strong>设备：</strong><span th:text="${room.equipment}"></span></p>
+                    <p class="card-text mb-3">
+                        <span class="badge bg-success" th:if="${room.status == 1}">可用</span>
+                        <span class="badge bg-secondary" th:unless="${room.status == 1}">停用</span>
+                    </p>
+                    <a th:href="@{/rooms/{id}(id=${room.id})}" class="btn btn-primary btn-sm w-100"
+                       th:if="${room.status == 1}">预定</a>
+                    <button class="btn btn-secondary btn-sm w-100" th:unless="${room.status == 1}" disabled>已停用</button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(page.records)}" class="col-12">
+            <div class="alert alert-info">没有符合条件的会议室</div>
+        </div>
+    </div>
+
+    <!-- 分页 -->
+    <nav th:if="${page.pages > 1}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${page.current == 1} ? 'disabled'">
+                <a class="page-link" th:href="@{/rooms(page=${page.current - 1},keyword=${query.keyword},minCapacity=${query.minCapacity},location=${query.location})}">上一页</a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(1, page.pages)}"
+                th:classappend="${i == page.current} ? 'active'">
+                <a class="page-link" th:href="@{/rooms(page=${i},keyword=${query.keyword},minCapacity=${query.minCapacity},location=${query.location})}" th:text="${i}"></a>
+            </li>
+            <li class="page-item" th:classappend="${page.current == page.pages} ? 'disabled'">
+                <a class="page-link" th:href="@{/rooms(page=${page.current + 1},keyword=${query.keyword},minCapacity=${query.minCapacity},location=${query.location})}">下一页</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

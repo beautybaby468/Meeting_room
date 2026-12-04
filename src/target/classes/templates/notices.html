@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>消息中心 - 会议室预定系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/home}">会议室预定系统</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/home}">首页</a>
+            <a class="nav-link" th:href="@{/rooms}">会议室</a>
+            <a class="nav-link" th:href="@{/booking/my}">我的预定</a>
+            <a class="nav-link active" th:href="@{/booking/notices}">消息中心</a>
+            <a class="nav-link" th:href="@{/booking/schedule}">日历视图</a>
+            <a class="nav-link" th:if="${isAdmin}" th:href="@{/admin/rooms}">管理后台</a>
+            <span class="nav-link text-light">欢迎，<span th:text="${currentUser.realName} ?: ${currentUser.username}"></span></span>
+            <a class="nav-link" th:href="@{/logout}">退出</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4" style="max-width: 860px;">
+    <h4 class="mb-3">消息中心（审核结果通知）</h4>
+
+    <div class="card">
+        <div class="card-body">
+            <div th:if="${#lists.isEmpty(notices)}" class="text-muted text-center py-4">
+                暂无新消息。预定审核通过后，结果会在这里显示。
+            </div>
+            <div th:each="n : ${notices}" class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                <div>
+                    <h6 class="mb-1">
+                        <span class="badge bg-success" th:if="${n.status == 1}">审核通过</span>
+                        <span class="badge bg-danger" th:if="${n.status == 2}">审核驳回</span>
+                        <span th:text="${n.roomName}"></span>
+                    </h6>
+                    <p class="mb-1 text-secondary" th:text="${n.auditMsg} ?: '您的预定申请已处理'"></p>
+                    <small class="text-muted" th:text="${#temporals.format(n.auditTime, 'yyyy-MM-dd HH:mm')}"></small>
+                </div>
+                <form th:action="@{/booking/notice/read}" method="post">
+                    <input type="hidden" name="bookId" th:value="${n.id}">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">标为已读</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

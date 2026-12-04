@@ -1,0 +1,75 @@
+/* 会议室预定系统 公共样式 */
+body {
+    background-color: #f5f7fa;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.btn-primary {
+    background-color: #185FA5;
+    border-color: #185FA5;
+}
+.btn-primary:hover {
+    background-color: #0C447C;
+    border-color: #0C447C;
+}
+
+/* 状态标签 */
+.status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.status-0 { background: #FAEEDA; color: #854F0B; } /* 待审核 */
+.status-1 { background: #E1F5EE; color: #0F6E56; } /* 通过 */
+.status-2 { background: #FCEBEB; color: #A32D2D; } /* 驳回 */
+.status-3 { background: #F1EFE8; color: #5F5E5A; } /* 取消 */
+.status-4 { background: #EEEDFE; color: #534AB7; } /* 完成 */
+
+.table th {
+    background: #fafafa;
+    font-weight: 600;
+    border-top: none;
+}
+
+.login-container {
+    max-width: 420px;
+    margin: 80px auto;
+}
+
+.notice-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+.notice-item:last-child { border-bottom: none; }
+
+.alert {
+    border-radius: 8px;
+}
+
+.footer {
+    text-align: center;
+    color: #999;
+    padding: 30px 0;
+    font-size: 13px;
+}
