@@ -62,7 +62,7 @@
      datasource:
        url: jdbc:mysql://localhost:3306/meeting_room?...
        username: root
-       password: 1234
+       password: 输入自己的数据库密码
    ```
 
 3. **启动应用**（在 `src/` 目录下执行）：
@@ -78,7 +78,7 @@
    java -jar target/meeting-room-1.0.0.jar
    ```
 
-4. **访问系统**：浏览器打开 <http://localhost:8080>。
+4. **访问系统**：将文件下载到本地后，浏览器打开 <http://localhost:8080>。
 
    - Druid 监控页：<http://localhost:8080/druid/index.html>（默认账号 `admin` / `admin`）
    - 应用登录账号由 `DataInitializer` 启动时自动初始化，初始账号与密码见该类源码。
